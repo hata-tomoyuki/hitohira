@@ -1077,7 +1077,7 @@ img {
   bottom: 0;
   left: 0;
   z-index: 1;
-  height: 62vh;
+  height: max(62vh, 41.6666666667cqw);
 }
 .p-town::before {
   position: absolute;
