@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>ひとひら | 雪の一片になって、窓辺まで</title>
+    <meta
+      name="description"
+      content="高度10,000mで生まれた一片の雪になって、星の下から、雲を抜け、灯りのともる窓辺まで降りていく、クリスマスの夜のページ。"
+    />
+    <!-- 共有カード（OGP）。og:url と og:image は公開先の絶対 URL。公開先を変えたらこの 2 行も直す -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="ひとひら" />
+    <meta property="og:title" content="ひとひら | 雪の一片になって、窓辺まで" />
+    <meta
+      property="og:description"
+      content="高度10,000mで生まれた一片の雪になって、星の下から、雲を抜け、灯りのともる窓辺まで降りていく、クリスマスの夜のページ。"
+    />
+    <meta property="og:url" content="https://hata-tomoyuki.github.io/hitohira/" />
+    <meta property="og:image" content="https://hata-tomoyuki.github.io/hitohira/image/ogp.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="星空に浮かぶ雪の結晶と「ひとひら」の題字。下に、雪をかぶった街の灯りと時計塔。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#03040f" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/destyle.css@4.0.1/destyle.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500&display=swap"
+    />
+    <link rel="icon" href="./image/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="l-header">
+      <p class="l-header__logo">HITOHIRA</p>
+      <!-- 音の入／切（ブラウザは操作なしに音を出せないので、最初は切。js/main.js が切り替える） -->
+      <button class="l-header__sound js-sound" type="button" aria-pressed="false">SOUND OFF</button>
+    </header>
+
+    <!-- 星と、まわりを降る雪（js/main.js が描く。飾りなので読み上げない） -->
+    <canvas class="l-sky js-sky" aria-hidden="true"></canvas>
+
+    <!-- 画面の四隅を少し暗くして、中央の結晶に目を集める -->
+    <div class="l-vignette" aria-hidden="true"></div>
+
+    <!-- 主役の結晶。形は js/main.js が訪問ごとに作る -->
+    <div class="l-flake js-flake" aria-hidden="true">
+      <svg class="l-flake__crystal js-flake-crystal" viewBox="-100 -100 200 200"></svg>
+    </div>
+
+    <!-- 高度計（スクロール量に合わせて js/main.js が書き換える。目盛りは5つの層の境目） -->
+    <div class="l-altimeter" aria-hidden="true">
+      <div class="l-altimeter__rail">
+        <span class="l-altimeter__tick js-tick"></span>
+        <span class="l-altimeter__tick js-tick"></span>
+        <span class="l-altimeter__tick js-tick"></span>
+        <span class="l-altimeter__tick js-tick"></span>
+        <span class="l-altimeter__tick js-tick"></span>
+        <span class="l-altimeter__marker"></span>
+      </div>
+      <div class="l-altimeter__readout">
+        <p class="l-altimeter__caption">ALTITUDE</p>
+        <p class="l-altimeter__value">
+          <span class="l-altimeter__number js-altitude">10,000</span>
+          <span class="l-altimeter__unit">m</span>
+        </p>
+        <p class="l-altimeter__layer js-layer-name">01 成層圏</p>
+      </div>
+    </div>
+
+    <!-- 25日0時の鐘の知らせ（鳴っている間だけ js/main.js が文を入れて見せる） -->
+    <p class="l-chime js-chime" role="status"></p>
+
+    <!-- 「もう一度、空から」で上へ戻るときの暗転 -->
+    <div class="l-veil js-veil" aria-hidden="true"></div>
+
+    <main class="l-main">
+      <!-- 01 成層圏 -->
+      <section class="p-layer p-layer--stratosphere js-layer" id="stratosphere" data-layer-name="01 成層圏">
+        <div class="p-opening">
+          <h1 class="p-opening__title c-snowcap js-snowcap">ひとひら</h1>
+          <p class="p-opening__sub">A snowflake&rsquo;s descent on Christmas Eve</p>
+          <p class="p-opening__lead">今夜、あなたは一片の雪です。</p>
+          <p class="p-opening__cue">SCROLL</p>
+        </div>
+
+        <div class="p-aurora">
+          <span class="p-aurora__band p-aurora__band--first"></span>
+          <span class="p-aurora__band p-aurora__band--second"></span>
+          <span class="p-aurora__band p-aurora__band--third"></span>
+        </div>
+
+        <div class="p-layer__body p-layer__body--low js-reveal">
+          <p class="p-layer__label">01 &mdash; STRATOSPHERE</p>
+          <h2 class="p-layer__heading c-snowcap js-snowcap">星のすぐ下で</h2>
+          <p class="p-layer__text">
+            風もなく、音もない。<br />
+            生まれたばかりの結晶は、<br />
+            世界にひとつだけの形をしています。
+          </p>
+        </div>
+      </section>
+
+      <!-- 02 雲の中 -->
+      <section class="p-layer p-layer--cloud js-layer" id="cloud" data-layer-name="02 雲の中">
+        <div class="p-fog">
+          <span class="p-fog__bank p-fog__bank--top"></span>
+          <span class="p-fog__veil"></span>
+          <span class="p-fog__drift p-fog__drift--first"></span>
+          <span class="p-fog__drift p-fog__drift--second"></span>
+          <span class="p-fog__drift p-fog__drift--third"></span>
+          <span class="p-fog__bank p-fog__bank--bottom"></span>
+        </div>
+
+        <div class="p-layer__body p-layer__body--right js-reveal">
+          <p class="p-layer__label">02 &mdash; IN THE CLOUD</p>
+          <h2 class="p-layer__heading c-snowcap js-snowcap">雲の中</h2>
+          <p class="p-layer__text">
+            まわりは、どこまでも白。<br />
+            仲間とぶつかり、くっついて、<br />
+            少しずつ重くなっていきます。
+          </p>
+        </div>
+      </section>
+
+      <!-- 03 雲の下 -->
+      <section class="p-layer p-layer--sky js-layer" id="sky" data-layer-name="03 雲の下">
+        <div class="p-night">
+          <span class="p-night__moon"></span>
+          <span class="p-night__trail"></span>
+          <img
+            class="p-night__sleigh"
+            src="./image/night-sleigh.svg"
+            alt=""
+            width="400"
+            height="120"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="p-layer__body js-reveal">
+          <p class="p-layer__label">03 &mdash; BELOW THE CLOUD</p>
+          <h2 class="p-layer__heading c-snowcap js-snowcap">鈴の音がする</h2>
+          <p class="p-layer__text">
+            雲を抜けると、夜が広がりました。<br />
+            月の前を、なにかが<br />
+            横切っていきます。
+          </p>
+        </div>
+      </section>
+
+      <!-- 04 街の上空 -->
+      <section class="p-layer p-layer--town js-layer" id="town" data-layer-name="04 街の上空">
+        <div class="p-layer__body p-layer__body--right p-layer__body--high js-reveal">
+          <p class="p-layer__label">04 &mdash; OVER THE TOWN</p>
+          <h2 class="p-layer__heading c-snowcap js-snowcap">灯りがともる</h2>
+          <p class="p-layer__text">
+            ひとつ、またひとつ。<br />
+            窓の数だけ、<br />
+            誰かの夜があります。
+          </p>
+          <p class="p-layer__note">時計塔の針は、いまの時刻。<br />25日の0時に、鐘が鳴ります。</p>
+        </div>
+
+        <!-- 街並みと窓は js/main.js が作る。窓はこの層を降りるにつれて灯る -->
+        <div class="p-town">
+          <svg
+            class="p-town__skyline js-town"
+            viewBox="0 0 1440 600"
+            preserveAspectRatio="xMidYMax slice"
+            aria-hidden="true"
+          ></svg>
+        </div>
+      </section>
+
+      <!-- 05 窓辺 -->
+      <section class="p-layer p-layer--window js-layer" id="window" data-layer-name="05 窓辺">
+        <div class="p-layer__body p-layer__body--high js-reveal">
+          <p class="p-layer__label">05 &mdash; AT THE WINDOW</p>
+          <h2 class="p-layer__heading c-snowcap js-snowcap">おかえりなさい</h2>
+          <p class="p-layer__text">
+            長い旅の終わりは、<br />
+            あたたかい窓辺でした。<br />
+            メリークリスマス。
+          </p>
+        </div>
+
+        <div class="p-window">
+          <div class="p-window__frame">
+            <!-- 部屋の中。着地した結晶は js/main.js がオーナメントとしてツリーに掛けていく -->
+            <svg class="p-window__scene" viewBox="0 0 420 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect class="p-window__floor" x="0" y="476" width="420" height="44" />
+              <path class="p-window__curtain" d="M0 0H74Q42 150 60 300Q34 410 0 470Z" />
+              <path class="p-window__curtain" d="M420 0H346Q378 150 360 300Q386 410 420 470Z" />
+
+              <rect class="p-window__tree" x="238" y="458" width="24" height="26" />
+              <polygon class="p-window__tree" points="250,310 362,462 138,462" />
+              <polygon class="p-window__tree p-window__tree--light" points="250,235 340,380 160,380" />
+              <polygon class="p-window__tree" points="250,165 318,290 182,290" />
+              <polygon class="p-window__tree p-window__tree--light" points="250,118 296,205 204,205" />
+              <polygon
+                class="p-window__star"
+                points="250,98 253.5,107.1 263.3,107.7 255.7,113.9 258.2,123.3 250,118 241.8,123.3 244.3,113.9 236.7,107.7 246.5,107.1"
+              />
+
+              <circle class="p-window__bulb" cx="244" cy="150" r="3" />
+              <circle class="p-window__bulb p-window__bulb--late" cx="266" cy="188" r="3" />
+              <circle class="p-window__bulb p-window__bulb--late" cx="214" cy="270" r="3" />
+              <circle class="p-window__bulb" cx="286" cy="270" r="3" />
+              <circle class="p-window__bulb" cx="196" cy="345" r="3" />
+              <circle class="p-window__bulb p-window__bulb--late" cx="250" cy="318" r="3" />
+              <circle class="p-window__bulb" cx="304" cy="345" r="3" />
+              <circle class="p-window__bulb p-window__bulb--late" cx="155" cy="452" r="3" />
+              <circle class="p-window__bulb" cx="212" cy="428" r="3" />
+              <circle class="p-window__bulb p-window__bulb--late" cx="288" cy="428" r="3" />
+              <circle class="p-window__bulb" cx="345" cy="452" r="3" />
+
+              <g class="js-ornaments"></g>
+
+              <rect class="p-window__gift" x="296" y="448" width="44" height="32" />
+              <path class="p-window__ribbon" d="M318 448V480M296 462H340" />
+              <rect class="p-window__gift" x="346" y="458" width="30" height="22" />
+              <path class="p-window__ribbon" d="M361 458V480" />
+
+              <!-- 窓の内側から外を見ている猫 -->
+              <ellipse class="p-window__cat" cx="112" cy="476" rx="30" ry="50" />
+              <circle class="p-window__cat" cx="112" cy="410" r="23" />
+              <polygon class="p-window__cat" points="92,400 95,372 110,390" />
+              <polygon class="p-window__cat" points="132,400 129,372 114,390" />
+              <path class="p-window__tail" d="M138 506Q176 502 170 464" />
+              <ellipse class="p-window__eye" cx="103" cy="410" rx="3" ry="4.2" />
+              <ellipse class="p-window__eye" cx="121" cy="410" rx="3" ry="4.2" />
+            </svg>
+            <span class="p-window__frost"></span>
+            <span class="p-window__bar p-window__bar--vertical"></span>
+            <span class="p-window__bar p-window__bar--horizontal"></span>
+          </div>
+          <div class="p-window__sill">
+            <span class="p-window__snow js-sill"></span>
+            <span class="p-window__drop js-drop"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="l-footer">
+      <p class="l-footer__message">Merry Christmas</p>
+      <!-- これまでに着地した結晶の数（js/main.js が端末に保存した数を入れる） -->
+      <p class="l-footer__count js-count"></p>
+      <button class="l-footer__again js-again" type="button">もう一度、空から</button>
+      <p class="l-footer__copyright"><small>&copy; 2026 HITOHIRA</small></p>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

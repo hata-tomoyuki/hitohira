@@ -1,0 +1,89 @@
+// フッター（窓の下に積もった雪。窓の灯りが落ちている）
+
+@use "../global" as *;
+
+.l-footer {
+  position: relative;
+  z-index: $z-text;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // 上端を丸く盛り上げた分だけ、窓辺の層に重ねる
+  margin-top: calc(-40 * var(--u));
+  padding-top: calc(64 * var(--u));
+  padding-bottom: calc(36 * var(--u));
+  border-radius: 50% 50% 0 0 / calc(40 * var(--u)) calc(40 * var(--u)) 0 0;
+  background-image:
+    radial-gradient(ellipse 32% 70% at 50% 0%, $color-snow-light, transparent),
+    linear-gradient($color-snow, $color-snow-shade);
+  color: $color-ink;
+
+  @include sp {
+    margin-top: calc(-20 * var(--u));
+    padding-top: calc(40 * var(--u));
+    padding-bottom: calc(28 * var(--u));
+    border-radius: 50% 50% 0 0 / calc(20 * var(--u)) calc(20 * var(--u)) 0 0;
+    background-image:
+      radial-gradient(ellipse 60% 60% at 50% 0%, $color-snow-light, transparent),
+      linear-gradient($color-snow, $color-snow-shade);
+  }
+}
+
+.l-footer__message {
+  @include text-script;
+  // あいさつは副題より大きく見せる
+  font-size: calc(34 * var(--u));
+
+  @include sp {
+    font-size: calc(26 * var(--u));
+  }
+}
+
+// これまでに着地した結晶の数（まだ無いときは空で、高さだけ残す）
+.l-footer__count {
+  @include text-body;
+  min-height: 2.2em;
+  margin-top: calc(6 * var(--u));
+  font-size: calc(14 * var(--u));
+
+  @include sp {
+    font-size: calc(12 * var(--u));
+  }
+}
+
+.l-footer__again {
+  @include text-body;
+  margin-top: calc(14 * var(--u));
+  padding: calc(4 * var(--u)) calc(30 * var(--u));
+  border: 1px solid $color-ink;
+  border-radius: calc(40 * var(--u));
+  font-size: calc(14 * var(--u));
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+
+  &:hover {
+    background-color: $color-ink;
+    color: $color-snow;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-ink;
+    outline-offset: 3px;
+  }
+
+  @include sp {
+    margin-top: calc(10 * var(--u));
+    padding: calc(2 * var(--u)) calc(24 * var(--u));
+    font-size: calc(13 * var(--u));
+  }
+}
+
+.l-footer__copyright {
+  @include text-label;
+  margin-top: calc(26 * var(--u));
+
+  @include sp {
+    margin-top: calc(18 * var(--u));
+  }
+}

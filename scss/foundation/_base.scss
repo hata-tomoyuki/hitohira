@@ -1,0 +1,52 @@
+// 要素セレクタによる全体の指定（destyle.css の上に乗せる土台）。
+
+@use "../global" as *;
+
+// 倍率の単位 --u = 「デザイン上の 1px」が画面で何 px になるか（overprint と同じ考え方）。
+// 横方向の長さ・文字サイズは calc(N * var(--u)) で書く。縦方向（層の高さ・降りる距離）は画面の高さ vh で書く。
+// PC: 幅 1440 を基準に 1920px まで拡大して止める。768〜1439px は縮む。
+// SP（〜767px）: 幅 375 を基準に拡大・縮小する。
+// 100cqw は body の幅（スクロールバーを除いた幅）。使えないブラウザは 100vw に戻す。
+:root {
+  --u: calc(min(100vw, 1920px) / 1440);
+  // スクロールの進み具合（0 = ページの上端、1 = 下端）。js/main.js が書き換える
+  --progress: 0;
+
+  @include sp {
+    --u: calc(100vw / 375);
+  }
+}
+
+@supports (width: 1cqw) {
+  :root {
+    --u: calc(min(100cqw, 1920px) / 1440);
+
+    @include sp {
+      --u: calc(100cqw / 375);
+    }
+  }
+}
+
+html {
+  scrollbar-color: $color-cloud $color-space;
+  color: $color-text;
+  font-family: $font-mincho;
+  -webkit-text-size-adjust: 100%;
+}
+
+// body を幅の基準（コンテナ）にして、--u の 100cqw を body の幅にする
+body {
+  background-color: $color-space;
+  container-type: inline-size;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background-color: $color-light;
+  color: $color-ink;
+}

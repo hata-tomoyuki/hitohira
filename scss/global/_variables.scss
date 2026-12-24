@@ -1,0 +1,69 @@
+// 色・フォント・重なり順・ブレイクポイント。値の一覧は hitohira/CLAUDE.md にもある。
+
+// 空の色（上から下へ降りる順）
+$color-space: #03040f; // 成層圏のいちばん上
+$color-indigo: #0a1232; // 成層圏の下端 = 雲の上端
+$color-cloud: #3d4868; // 雲のまんなか
+$color-dusk: #1b2547; // 雲の下端
+$color-night: #141d3d; // 雲の下の夜空
+$color-town-sky: #0e1430; // 街のすぐ上の空
+
+// 街と家
+$color-silhouette: #070a1a; // 手前の建物
+$color-silhouette-far: #0b1028; // 奥の建物
+$color-window-off: #151c38; // 灯る前の窓
+$color-wall: #15101a; // 窓辺の家の壁
+$color-wood: #3a2c25; // 窓枠
+$color-wood-dark: #241a16; // 窓枠の影
+$color-pine: #14241a; // ツリーの影
+$color-pine-light: #1d3626; // ツリーの段の明るい側
+$color-curtain: rgb(88 30 26 / 0.6); // 部屋のカーテン
+$color-room-shadow: rgb(40 20 12 / 0.5); // 部屋の床の影
+$color-wall-line: rgb(0 0 0 / 0.22); // 家の壁板の継ぎ目
+
+// 光
+$color-light: #ffc76b; // 窓の灯り
+$color-light-pale: #fff3c4; // ツリーの電飾・灯りの芯
+$color-ember: #e08a3c; // 灯りの外側
+$color-light-glow: rgb(255 199 107 / 0.35); // 窓から外へ漏れる光
+$color-moon: #f6f1dc;
+$color-moon-shade: #d9d2b4;
+$color-moon-glow: rgb(246 241 220 / 0.3);
+$color-aurora-green: #5df2c0;
+$color-aurora-violet: #8a6bff;
+$color-tv: #9fc3ff; // テレビのついた窓
+$color-horizon: rgb(224 138 60 / 0.2); // 街の灯りで明るんだ地平
+$color-snow-light: rgb(255 199 107 / 0.4); // 窓の灯りが雪に落とす色
+$color-moon-halo: rgb(246 241 220 / 0.16);
+$color-moon-crater: rgb(186 178 146 / 0.4);
+
+// 雪と文字
+$color-snow: #f4f7ff;
+$color-snow-shade: #cfd8ee;
+$color-snow-glow: rgb(200 220 255 / 0.8); // 結晶のまわりの光
+$color-fog: rgb(255 255 255 / 0.2); // 雲の中の白いもや
+$color-cloud-top: rgb(214 224 245 / 0.3); // 雲の上面・下面のかたまり
+$color-frost: rgb(255 255 255 / 0.42); // 窓ガラスの霜
+$color-glass: rgb(255 255 255 / 0.1); // 窓ガラスの映り込み
+$color-vignette: rgb(3 4 15 / 0.5); // 画面の四隅の暗がり
+$color-mask: #000000; // mask-image の「見せる」側
+$color-mask-soft: rgb(0 0 0 / 0.7); // mask-image の「少し薄く見せる」側
+$color-text: #e9eefc;
+$color-heading: #c9d3ee; // 見出し。上に積もる雪（真っ白）と見分けがつくよう、本文より少し青く沈める
+$color-text-dim: rgb(233 238 252 / 0.62);
+$color-text-shadow: rgb(3 4 15 / 0.85); // SP で文字が月や結晶に重なるときの影
+$color-ink: #141d3d; // 雪の上（フッター）の文字
+
+// フォント
+$font-mincho: "Shippori Mincho", serif;
+$font-latin: "Cormorant Garamond", serif;
+
+// 重なり順。層の飾り → 星と雪（Canvas）・結晶 → 文字 → 高度計 の順に手前
+$z-decor: 1;
+$z-sky: 2;
+$z-text: 3;
+$z-hud: 4;
+$z-veil: 5; // やり直しの暗転
+
+// ブレイクポイント
+$breakpoint-sp: 767px;

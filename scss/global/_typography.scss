@@ -1,0 +1,85 @@
+// テキストスタイル。ブロックの先頭で @include する。
+// 大きさは calc(N * var(--u))。N は PC 1440 / SP 375 のときの px。
+
+@use "variables" as *;
+@use "mixins" as *;
+
+// ページの題（ひとひら）
+@mixin text-title {
+  font-family: $font-mincho;
+  font-size: calc(72 * var(--u));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.4em;
+
+  @include sp {
+    font-size: calc(44 * var(--u));
+  }
+}
+
+// 各層の見出し
+@mixin text-heading {
+  font-family: $font-mincho;
+  font-size: calc(40 * var(--u));
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+
+  @include sp {
+    font-size: calc(26 * var(--u));
+  }
+}
+
+// 本文
+@mixin text-body {
+  font-family: $font-mincho;
+  font-size: calc(17 * var(--u));
+  font-weight: 400;
+  line-height: 2.2;
+  letter-spacing: 0.1em;
+
+  @include sp {
+    font-size: calc(14 * var(--u));
+  }
+}
+
+// 欧文の小さなラベル
+@mixin text-label {
+  font-family: $font-latin;
+  font-size: calc(14 * var(--u));
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.3em;
+
+  @include sp {
+    font-size: calc(11 * var(--u));
+  }
+}
+
+// 欧文の斜体（副題・フッターのあいさつ）
+@mixin text-script {
+  font-family: $font-latin;
+  font-size: calc(22 * var(--u));
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+
+  @include sp {
+    font-size: calc(16 * var(--u));
+  }
+}
+
+// 高度計の数字
+@mixin text-number {
+  font-family: $font-latin;
+  font-size: calc(44 * var(--u));
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums lining-nums;
+
+  @include sp {
+    font-size: calc(28 * var(--u));
+  }
+}

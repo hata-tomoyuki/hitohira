@@ -1,0 +1,17 @@
+// メディアクエリなど、複数ファイルで使う @mixin。
+
+@use "variables" as *;
+
+// SP（〜767px）の上書き。各ブロックの末尾に書く。
+@mixin sp {
+  @media screen and (max-width: $breakpoint-sp) {
+    @content;
+  }
+}
+
+// 動きを減らす設定の人向け。アニメーションを止めるときに使う。
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

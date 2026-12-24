@@ -1,0 +1,277 @@
+// 窓（05 窓辺。灯りのともった部屋とツリー、外を見ている猫、結晶が着地する窓台）
+
+@use "../global" as *;
+
+.p-window {
+  position: absolute;
+  bottom: 10vh;
+  left: 50%;
+  z-index: $z-decor;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+// 窓枠とガラス。画面が低いときは高さに合わせて縮め、縦長の画面では小さくなりすぎないよう 34vh を下限にする
+.p-window__frame {
+  position: relative;
+  height: min(max(calc(470 * var(--u)), 34vh), 46vh);
+  aspect-ratio: 42 / 52;
+  overflow: hidden;
+  border: calc(12 * var(--u)) solid $color-wood;
+  background-image: radial-gradient(circle at 56% 60%, $color-light-pale, $color-light 32%, $color-ember 78%);
+  box-shadow:
+    0 0 calc(140 * var(--u)) calc(20 * var(--u)) $color-light-glow,
+    0 0 0 calc(3 * var(--u)) $color-wood-dark;
+
+  @include sp {
+    height: min(calc(320 * var(--u)), 42vh);
+    border-width: calc(8 * var(--u));
+  }
+}
+
+// 部屋の中（SVG）。以下の fill はすべてこの SVG の中の図形
+.p-window__scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.p-window__floor {
+  fill: $color-room-shadow;
+}
+
+.p-window__curtain {
+  fill: $color-curtain;
+}
+
+// ツリーの段と幹。段を交互に明るくして重なりを見せる
+.p-window__tree {
+  fill: $color-pine;
+
+  &.p-window__tree--light {
+    fill: $color-pine-light;
+  }
+}
+
+.p-window__star {
+  fill: $color-light-pale;
+}
+
+// ツリーの電飾。半分（--late）は逆の拍でまたたく
+.p-window__bulb {
+  fill: $color-light-pale;
+  animation: window-twinkle 2.6s ease-in-out infinite alternate;
+
+  &.p-window__bulb--late {
+    fill: $color-light;
+    animation-delay: -1.3s;
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+// 着地した結晶のオーナメント（js/main.js が作る path）
+.p-window__ornament {
+  fill: none;
+  stroke: $color-snow;
+  stroke-width: 9;
+  stroke-linecap: round;
+
+  // いま掛かったばかりのひとつ（ふわっと現れる）
+  &.is-new {
+    animation: window-ornament 2.8s ease both;
+  }
+
+  @include reduced-motion {
+    &.is-new {
+      animation: none;
+    }
+  }
+}
+
+.p-window__gift {
+  fill: $color-wood-dark;
+}
+
+.p-window__ribbon {
+  fill: none;
+  stroke: $color-ember;
+  stroke-width: 3;
+}
+
+.p-window__cat {
+  fill: $color-wood-dark;
+}
+
+.p-window__tail {
+  fill: none;
+  stroke: $color-wood-dark;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+// 猫の目。ときどきまばたきする
+.p-window__eye {
+  fill: $color-light-pale;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: window-blink 5.5s ease-in-out infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+// ガラスの霜（四隅）と、斜めの映り込み
+.p-window__frost {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image:
+    radial-gradient(ellipse at 0% 0%, $color-frost, transparent 34%),
+    radial-gradient(ellipse at 100% 0%, $color-frost, transparent 28%),
+    radial-gradient(ellipse at 0% 100%, $color-frost, transparent 30%),
+    radial-gradient(ellipse at 100% 100%, $color-frost, transparent 36%),
+    linear-gradient(115deg, transparent 30%, $color-glass 38%, transparent 46%);
+}
+
+// 窓の桟
+.p-window__bar {
+  position: absolute;
+  background-color: $color-wood;
+
+  &.p-window__bar--vertical {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: calc(8 * var(--u));
+    transform: translateX(-50%);
+  }
+
+  &.p-window__bar--horizontal {
+    top: 42%;
+    right: 0;
+    left: 0;
+    height: calc(8 * var(--u));
+  }
+
+  @include sp {
+    &.p-window__bar--vertical {
+      width: calc(5 * var(--u));
+    }
+
+    &.p-window__bar--horizontal {
+      height: calc(5 * var(--u));
+    }
+  }
+}
+
+// 窓台。窓枠より左右に張り出す
+.p-window__sill {
+  position: relative;
+  width: 116%;
+  height: calc(18 * var(--u));
+  background-image: linear-gradient($color-wood, $color-wood-dark);
+
+  @include sp {
+    height: calc(12 * var(--u));
+  }
+}
+
+// 窓台に積もった雪。この上端に結晶が着地する
+.p-window__snow {
+  position: absolute;
+  right: 3%;
+  bottom: 100%;
+  left: 3%;
+  height: calc(12 * var(--u));
+  border-radius: calc(12 * var(--u)) calc(12 * var(--u)) 0 0;
+  background-image: linear-gradient($color-snow, $color-snow-shade);
+
+  @include sp {
+    height: calc(8 * var(--u));
+    border-radius: calc(8 * var(--u)) calc(8 * var(--u)) 0 0;
+  }
+}
+
+// 結晶が溶けたあとに残る光の粒（着地したら js/main.js が .is-visible を付ける）
+.p-window__drop {
+  position: absolute;
+  bottom: calc(100% + 8 * var(--u));
+  left: 50%;
+  width: calc(10 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: $color-snow;
+  box-shadow: 0 0 calc(16 * var(--u)) calc(4 * var(--u)) $color-snow-glow;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.2);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  @include sp {
+    bottom: calc(100% + 5 * var(--u));
+    width: calc(7 * var(--u));
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+@keyframes window-twinkle {
+  0% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes window-ornament {
+  0% {
+    opacity: 0;
+    stroke: $color-light-pale;
+    stroke-width: 26;
+  }
+
+  40% {
+    opacity: 1;
+    stroke: $color-light-pale;
+    stroke-width: 26;
+  }
+
+  100% {
+    opacity: 1;
+    stroke: $color-snow;
+    stroke-width: 9;
+  }
+}
+
+@keyframes window-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  96% {
+    transform: scaleY(0.1);
+  }
+}

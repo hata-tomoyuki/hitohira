@@ -1,0 +1,138 @@
+// 街並み（04 街の上空。層の下端に並ぶ建物の影と窓、時計塔。中身は js/main.js が作る）
+
+@use "../global" as *;
+
+.p-town {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: $z-decor;
+  height: 62vh;
+
+  // 街の灯りで地平がうっすら明るむ
+  &::before {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 120%;
+    background-image: linear-gradient(transparent, $color-horizon);
+    content: "";
+  }
+}
+
+.p-town__skyline {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+// 建物（js/main.js が作る rect / polygon）
+.p-town__building {
+  fill: $color-silhouette;
+
+  // 奥の列
+  &.p-town__building--far {
+    fill: $color-silhouette-far;
+  }
+}
+
+// 屋根に積もった雪（js/main.js が作る rect / polyline）
+.p-town__snow {
+  fill: $color-snow-shade;
+  opacity: 0.85;
+
+  // 三角屋根は線で描く
+  &.p-town__snow--line {
+    fill: none;
+    stroke: $color-snow-shade;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  // 奥の列は暗く
+  &.p-town__snow--far {
+    opacity: 0.3;
+  }
+}
+
+// 時計塔の文字盤（js/main.js が作る circle）
+.p-town__clock {
+  fill: $color-light-pale;
+}
+
+// 文字盤の目盛り（js/main.js が作る line）
+.p-town__tick {
+  stroke: $color-silhouette;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+// 時計の針（js/main.js が作る line。向きは現在時刻に合わせて js が回す）
+.p-town__hand {
+  stroke: $color-silhouette;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+
+  &.p-town__hand--minute {
+    stroke-width: 1.7;
+  }
+}
+
+// 鐘の波紋（鳴るたびに js/main.js が文字盤の位置に作り、広がりきったら消す）
+.p-town__ring {
+  fill: none;
+  stroke: $color-light-pale;
+  stroke-width: 1.5;
+  // 拡大の中心を、SVG 全体ではなくこの円自身の中心にする
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: town-ring 2.6s ease-out forwards;
+
+  @include reduced-motion {
+    animation-duration: 0.01s;
+  }
+}
+
+// 窓（js/main.js が作る rect）。層を降りるにつれて .is-lit が付く
+.p-town__window {
+  fill: $color-window-off;
+  transition: fill 0.8s ease;
+
+  &.is-lit {
+    fill: $color-light;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+// 灯りの色ちがい（白っぽい電球の部屋）
+.p-town__window--pale {
+  &.is-lit {
+    fill: $color-light-pale;
+  }
+}
+
+// 灯りの色ちがい（テレビのついた部屋）
+.p-town__window--cool {
+  &.is-lit {
+    fill: $color-tv;
+  }
+}
+
+@keyframes town-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(8);
+    opacity: 0;
+  }
+}

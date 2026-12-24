@@ -1,0 +1,29 @@
+// エントリファイル。@use を並べるだけで、ここにはスタイルを書かない。
+// 並び順: foundation → layout → component → project（project はページの上から順）。
+// 出力先: hitohira/css/style.css（.vscode/settings.json の Live Sass Compiler 設定）
+
+// foundation
+@use "foundation/base";
+
+// layout
+@use "layout/header";
+@use "layout/sky";
+@use "layout/vignette";
+@use "layout/flake";
+@use "layout/altimeter";
+@use "layout/chime";
+@use "layout/veil";
+@use "layout/main";
+@use "layout/footer";
+
+// component
+@use "component/snowcap";
+
+// project
+@use "project/layer";
+@use "project/opening";
+@use "project/aurora";
+@use "project/fog";
+@use "project/night";
+@use "project/town";
+@use "project/window";

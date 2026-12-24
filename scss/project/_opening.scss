@@ -1,0 +1,114 @@
+// 冒頭（最初の1画面。結晶の下に題を置く。開いたときに上から順にふわっと現れる）
+
+@use "../global" as *;
+
+.p-opening {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: $z-text;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100vh;
+  padding-bottom: 6vh;
+  text-align: center;
+}
+
+.p-opening__title {
+  @include text-title;
+  // 字間（letter-spacing）は最後の文字の右にも付くので、その分だけ右へ戻して中央に見せる
+  margin-right: -0.4em;
+  color: $color-heading;
+  animation: opening-rise 1.8s ease 1.2s both;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.p-opening__sub {
+  @include text-script;
+  margin-top: calc(12 * var(--u));
+  color: $color-text-dim;
+  animation: opening-rise 1.8s ease 1.7s both;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.p-opening__lead {
+  @include text-body;
+  margin-top: calc(20 * var(--u));
+  animation: opening-rise 1.8s ease 2.2s both;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.p-opening__cue {
+  @include text-label;
+  position: relative;
+  margin-top: calc(28 * var(--u));
+  padding-bottom: calc(52 * var(--u));
+  color: $color-text-dim;
+  animation: opening-rise 1.8s ease 3s both;
+
+  // 下へ伸びる線
+  &::after {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    height: calc(40 * var(--u));
+    background-color: $color-text;
+    content: "";
+    transform-origin: top;
+    animation: opening-cue 2.4s ease-in-out 3s infinite;
+  }
+
+  @include sp {
+    margin-top: calc(20 * var(--u));
+  }
+
+  @include reduced-motion {
+    animation: none;
+
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes opening-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(16 * var(--u)));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes opening-cue {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+
+  40% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}

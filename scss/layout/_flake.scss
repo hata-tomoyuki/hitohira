@@ -1,0 +1,74 @@
+// 主役の結晶（画面の中央に固定。位置・回転・大きさは js/main.js が --flake-* で渡す）
+
+@use "../global" as *;
+
+.l-flake {
+  --flake-x: 0px;
+  --flake-y: 0px;
+  --flake-rotate: 0deg;
+  --flake-scale: 1;
+  --flake-opacity: 1;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: $z-sky;
+  width: calc(220 * var(--u));
+  aspect-ratio: 1;
+  opacity: var(--flake-opacity);
+  filter: drop-shadow(0 0 calc(4 * var(--u)) $color-snow-glow) drop-shadow(0 0 calc(18 * var(--u)) $color-snow-glow);
+  transform: translate(-50%, -50%) translate(var(--flake-x), var(--flake-y)) rotate(var(--flake-rotate))
+    scale(var(--flake-scale));
+  pointer-events: none;
+  will-change: transform;
+
+  @include sp {
+    width: calc(150 * var(--u));
+  }
+}
+
+.l-flake__crystal {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+// 結晶の腕（js/main.js が作る path。pathLength=1 にしてあるので、線が中心から伸びるように描かれる）
+.l-flake__arm {
+  fill: none;
+  stroke: $color-snow;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: flake-draw 2.6s ease-out both;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+// 結晶の中心の六角形（js/main.js が作る polygon）
+.l-flake__plate {
+  fill: none;
+  stroke: $color-snow;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: flake-draw 1.8s ease-out 0.4s both;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes flake-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}

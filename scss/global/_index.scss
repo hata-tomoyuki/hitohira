@@ -1,0 +1,6 @@
+// global フォルダの入口。各 partial は `@use "../global" as *;` でここを読む。
+// CSS は出力しない（変数と mixin だけ）。
+
+@forward "variables";
+@forward "mixins";
+@forward "typography";

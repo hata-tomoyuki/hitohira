@@ -1,0 +1,57 @@
+// ヘッダー（左上に固定したサイト名）
+
+@use "../global" as *;
+
+.l-header {
+  position: fixed;
+  top: calc(36 * var(--u));
+  left: calc(48 * var(--u));
+  z-index: $z-hud;
+  pointer-events: none;
+
+  @include sp {
+    top: calc(20 * var(--u));
+    left: calc(20 * var(--u));
+  }
+}
+
+.l-header__logo {
+  @include text-label;
+  color: $color-text;
+}
+
+// 鐘の音の入／切
+.l-header__sound {
+  @include text-label;
+  margin-top: calc(14 * var(--u));
+  padding: calc(6 * var(--u)) calc(12 * var(--u));
+  border: 1px solid $color-text-dim;
+  border-radius: calc(20 * var(--u));
+  color: $color-text-dim;
+  // ヘッダー全体はクリックを素通しにしているので、ボタンだけ受け取る
+  pointer-events: auto;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+
+  &:hover {
+    border-color: $color-text;
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-light;
+    outline-offset: 2px;
+  }
+
+  // 音が入っているとき（js/main.js が付け外しする）
+  &.is-on {
+    border-color: $color-light;
+    color: $color-light;
+  }
+
+  @include sp {
+    margin-top: calc(8 * var(--u));
+    padding: calc(4 * var(--u)) calc(10 * var(--u));
+  }
+}

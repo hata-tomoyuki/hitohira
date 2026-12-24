@@ -1,0 +1,13 @@
+// 雪の積もる見出し（js/main.js が文字の上辺をなぞって、その上に雪を描く Canvas を重ねる）
+
+@use "../global" as *;
+
+.c-snowcap {
+  position: relative;
+}
+
+// 雪を描く Canvas（大きさと位置は、見出しの文字に合わせて js/main.js が決める）
+.c-snowcap__canvas {
+  position: absolute;
+  pointer-events: none;
+}

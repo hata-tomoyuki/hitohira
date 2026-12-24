@@ -1,0 +1,95 @@
+// 雲（02 雲の中。上端と下端に雲のかたまり、まんなかは白いもやが横に流れる）
+
+@use "../global" as *;
+
+.p-fog {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: $z-decor;
+  overflow: hidden;
+}
+
+// 雲の上面（--top）と下面（--bottom）。もこもこしたかたまりが横に並ぶ
+.p-fog__bank {
+  position: absolute;
+  right: -10%;
+  left: -10%;
+  height: 48vh;
+  background-image:
+    radial-gradient(ellipse 16% 46% at 8% 56%, $color-cloud-top, transparent 70%),
+    radial-gradient(ellipse 20% 58% at 27% 46%, $color-cloud-top, transparent 70%),
+    radial-gradient(ellipse 15% 42% at 46% 60%, $color-cloud-top, transparent 70%),
+    radial-gradient(ellipse 22% 60% at 66% 48%, $color-cloud-top, transparent 70%),
+    radial-gradient(ellipse 17% 48% at 88% 58%, $color-cloud-top, transparent 70%);
+  filter: blur(calc(10 * var(--u)));
+  animation: fog-drift 60s linear infinite alternate;
+
+  &.p-fog__bank--top {
+    top: 0;
+  }
+
+  &.p-fog__bank--bottom {
+    bottom: 0;
+    animation-direction: alternate-reverse;
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+// 層全体にかかる白。上端と下端では消える
+.p-fog__veil {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image: linear-gradient(transparent, $color-fog 35%, $color-fog 65%, transparent);
+}
+
+// 横に流れるもやのかたまり
+.p-fog__drift {
+  position: absolute;
+  left: -30%;
+  width: 90%;
+  height: 34%;
+  border-radius: 50%;
+  background-image: radial-gradient(closest-side, $color-fog, transparent);
+  filter: blur(calc(30 * var(--u)));
+  animation: fog-drift 38s linear infinite alternate;
+
+  &.p-fog__drift--first {
+    top: 8%;
+  }
+
+  &.p-fog__drift--second {
+    top: 36%;
+    left: 20%;
+    animation-duration: 52s;
+    animation-direction: alternate-reverse;
+  }
+
+  &.p-fog__drift--third {
+    top: 62%;
+    animation-duration: 44s;
+    animation-delay: -15s;
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes fog-drift {
+  0% {
+    transform: translateX(-6%);
+  }
+
+  100% {
+    transform: translateX(6%);
+  }
+}

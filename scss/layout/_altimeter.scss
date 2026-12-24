@@ -1,0 +1,106 @@
+// 高度計（PC は右端の中央、SP は右上に固定。どちらも最後の白い雪（フッター）には重ならない位置）
+
+@use "../global" as *;
+
+.l-altimeter {
+  position: fixed;
+  top: 50%;
+  right: calc(48 * var(--u));
+  z-index: $z-hud;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  column-gap: calc(24 * var(--u));
+  color: $color-text;
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  @include sp {
+    top: calc(18 * var(--u));
+    right: calc(20 * var(--u));
+    transform: none;
+  }
+}
+
+// 縦の目盛り線。上端 = 10,000m、下端 = 0m
+.l-altimeter__rail {
+  position: relative;
+  width: 1px;
+  height: calc(220 * var(--u));
+  background-color: $color-text-dim;
+
+  @include sp {
+    display: none;
+  }
+}
+
+// 層の境目の目盛り（位置は js/main.js が --tick で渡す。0 = 上端、1 = 下端）
+.l-altimeter__tick {
+  --tick: 0;
+
+  position: absolute;
+  top: calc(var(--tick) * 100%);
+  right: 0;
+  width: calc(6 * var(--u));
+  height: 1px;
+  background-color: $color-text-dim;
+  transition:
+    width 0.4s ease,
+    background-color 0.4s ease;
+
+  // いまいる層の目盛り
+  &.is-current {
+    width: calc(14 * var(--u));
+    background-color: $color-text;
+  }
+}
+
+// いまの高さを示す点
+.l-altimeter__marker {
+  position: absolute;
+  top: calc(var(--progress) * 100%);
+  left: 50%;
+  width: calc(9 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: $color-text;
+  box-shadow: 0 0 calc(10 * var(--u)) $color-snow-glow;
+  transform: translate(-50%, -50%);
+}
+
+.l-altimeter__readout {
+  text-align: right;
+}
+
+.l-altimeter__caption {
+  @include text-label;
+  color: $color-text-dim;
+}
+
+.l-altimeter__value {
+  margin-top: calc(8 * var(--u));
+
+  @include sp {
+    margin-top: calc(4 * var(--u));
+  }
+}
+
+.l-altimeter__number {
+  @include text-number;
+}
+
+.l-altimeter__unit {
+  @include text-script;
+  margin-left: calc(4 * var(--u));
+}
+
+.l-altimeter__layer {
+  @include text-body;
+  margin-top: calc(4 * var(--u));
+  line-height: 1.6;
+
+  @include sp {
+    margin-top: 0;
+    font-size: calc(12 * var(--u));
+  }
+}

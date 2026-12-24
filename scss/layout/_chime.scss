@@ -1,0 +1,33 @@
+// 25日0時の鐘の知らせ（画面の下に固定。鳴っている間だけ見える）
+
+@use "../global" as *;
+
+.l-chime {
+  @include text-body;
+  position: fixed;
+  right: 0;
+  bottom: calc(40 * var(--u));
+  left: 0;
+  z-index: $z-hud;
+  color: $color-light-pale;
+  text-align: center;
+  text-shadow:
+    0 0 calc(10 * var(--u)) $color-text-shadow,
+    0 0 calc(3 * var(--u)) $color-text-shadow;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  pointer-events: none;
+
+  // 鐘が鳴っている間（js/main.js が付け外しする）
+  &.is-visible {
+    opacity: 1;
+  }
+
+  @include sp {
+    bottom: calc(24 * var(--u));
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}

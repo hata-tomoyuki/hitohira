@@ -1,0 +1,140 @@
+// 5つの層に共通の枠（高さ・空の色・本文の置き場所）
+
+@use "../global" as *;
+
+.p-layer {
+  // この層をどこまで降りたか（0 = 層の上端が画面中央、1 = 下端が画面中央）。js/main.js が書き換える
+  --p: 0;
+
+  position: relative;
+  height: 200vh;
+
+  // 01 成層圏
+  &.p-layer--stratosphere {
+    height: 240vh;
+    background-image: linear-gradient($color-space, $color-indigo);
+  }
+
+  // 02 雲の中
+  &.p-layer--cloud {
+    background-image: linear-gradient($color-indigo, $color-cloud 50%, $color-dusk);
+  }
+
+  // 03 雲の下
+  &.p-layer--sky {
+    background-image: linear-gradient($color-dusk, $color-night);
+  }
+
+  // 04 街の上空
+  &.p-layer--town {
+    height: 220vh;
+    background-image: linear-gradient($color-night, $color-town-sky);
+  }
+
+  // 05 窓辺（街の影の中へ降りて、家の壁の前に出る。横の細い線は壁板の継ぎ目）
+  &.p-layer--window {
+    height: 160vh;
+    background-image:
+      linear-gradient($color-silhouette, transparent 45%),
+      repeating-linear-gradient(
+        transparent 0,
+        transparent calc(46 * var(--u)),
+        $color-wall-line calc(46 * var(--u)),
+        $color-wall-line calc(48 * var(--u))
+      ),
+      linear-gradient($color-wall, $color-wall);
+  }
+}
+
+// 本文のかたまり。中央の結晶と重ならないよう、PC は左（--right で右）に寄せる
+.p-layer__body {
+  position: absolute;
+  top: 50%;
+  // 左上のヘッダー（SOUND ボタン）の下をくぐらない位置から始める
+  left: calc(210 * var(--u));
+  z-index: $z-text;
+  width: calc(390 * var(--u));
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
+
+  // 右寄せ（左は結晶、右は高度計と重ならない幅と位置）
+  &.p-layer__body--right {
+    right: calc(250 * var(--u));
+    left: auto;
+    width: calc(320 * var(--u));
+  }
+
+  // 層の上寄り・下寄りに置く
+  &.p-layer__body--high {
+    top: 24%;
+  }
+
+  &.p-layer__body--low {
+    top: 66%;
+  }
+
+  // 画面に入る前（js/main.js が付け、入ったら外す）
+  &.is-waiting {
+    opacity: 0;
+    transform: translateY(calc(24 * var(--u)));
+  }
+
+  @include sp {
+    right: calc(32 * var(--u));
+    left: calc(32 * var(--u));
+    width: auto;
+    text-align: center;
+    // SP は本文が画面中央を通るので、結晶や月と重なる。影を敷いて読めるようにする
+    text-shadow:
+      0 0 calc(10 * var(--u)) $color-text-shadow,
+      0 0 calc(3 * var(--u)) $color-text-shadow;
+
+    &.p-layer__body--right {
+      right: calc(32 * var(--u));
+      left: calc(32 * var(--u));
+      width: auto;
+    }
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.p-layer__label {
+  @include text-label;
+  color: $color-text-dim;
+}
+
+.p-layer__heading {
+  @include text-heading;
+  margin-top: calc(20 * var(--u));
+  color: $color-heading;
+
+  @include sp {
+    margin-top: calc(12 * var(--u));
+  }
+}
+
+.p-layer__text {
+  @include text-body;
+  margin-top: calc(28 * var(--u));
+
+  @include sp {
+    margin-top: calc(16 * var(--u));
+  }
+}
+
+// 本文のあとの小さな添え書き
+.p-layer__note {
+  @include text-body;
+  margin-top: calc(24 * var(--u));
+  color: $color-text-dim;
+  font-size: calc(14 * var(--u));
+
+  @include sp {
+    margin-top: calc(14 * var(--u));
+    font-size: calc(12 * var(--u));
+  }
+}

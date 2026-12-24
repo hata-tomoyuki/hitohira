@@ -1,0 +1,78 @@
+// オーロラ（01 成層圏。冒頭の1画面を過ぎたあたりに揺れる光の帯）
+
+@use "../global" as *;
+
+.p-aurora {
+  position: absolute;
+  top: 80vh;
+  right: 0;
+  left: 0;
+  z-index: $z-decor;
+  height: 130vh;
+  overflow: hidden;
+}
+
+.p-aurora__band {
+  position: absolute;
+  background-image: linear-gradient(
+    to top,
+    transparent,
+    $color-aurora-green 35%,
+    $color-aurora-violet 75%,
+    transparent
+  );
+  opacity: 0.34;
+  filter: blur(calc(30 * var(--u)));
+  // 縦の筋を入れて、光のカーテンに見せる
+  mask-image: repeating-linear-gradient(
+    90deg,
+    $color-mask 0,
+    $color-mask-soft 3%,
+    $color-mask 5%,
+    $color-mask-soft 9%,
+    $color-mask 12%
+  );
+  animation: aurora-sway 16s ease-in-out infinite alternate;
+
+  &.p-aurora__band--first {
+    top: 4%;
+    left: -10%;
+    width: 60%;
+    height: 62%;
+  }
+
+  &.p-aurora__band--second {
+    top: 22%;
+    left: 34%;
+    width: 52%;
+    height: 58%;
+    opacity: 0.22;
+    animation-duration: 22s;
+    animation-delay: -6s;
+  }
+
+  &.p-aurora__band--third {
+    top: 12%;
+    left: 66%;
+    width: 46%;
+    height: 70%;
+    opacity: 0.26;
+    animation-duration: 19s;
+    animation-delay: -11s;
+  }
+
+  @include reduced-motion {
+    animation: none;
+    transform: skewX(-18deg);
+  }
+}
+
+@keyframes aurora-sway {
+  0% {
+    transform: skewX(-24deg) translateX(-6%) scaleY(0.9);
+  }
+
+  100% {
+    transform: skewX(-10deg) translateX(8%) scaleY(1.1);
+  }
+}
